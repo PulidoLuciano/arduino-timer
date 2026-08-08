@@ -154,7 +154,7 @@ void loop() {
   case SETUP4:
     digitalWrite(BUZZER, LOW);
     if (buttonAction == 1) {
-      digitValues[currentState] = (digitValues[currentState] + 1) % 10;
+      digitValues[currentState] = (digitValues[currentState] + 1) % (currentState != 2 ? 10 : 6);
     }
     remainingSeconds = digitValues[0] * 600 + digitValues[1] * 60 + digitValues[2] * 10 + digitValues[3];
     break;
